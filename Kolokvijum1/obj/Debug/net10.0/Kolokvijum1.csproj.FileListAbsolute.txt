@@ -1,0 +1,16 @@
+D:\Skola\Fakultet\VIII_semestar\PSUSU\Vežbe\Kolokvijum1\Kolokvijum1\obj\Debug\net10.0\Kolokvijum1.GeneratedMSBuildEditorConfig.editorconfig
+D:\Skola\Fakultet\VIII_semestar\PSUSU\Vežbe\Kolokvijum1\Kolokvijum1\obj\Debug\net10.0\Kolokvijum1.AssemblyInfoInputs.cache
+D:\Skola\Fakultet\VIII_semestar\PSUSU\Vežbe\Kolokvijum1\Kolokvijum1\obj\Debug\net10.0\Kolokvijum1.AssemblyInfo.cs
+D:\Skola\Fakultet\VIII_semestar\PSUSU\Vežbe\Kolokvijum1\Kolokvijum1\obj\Debug\net10.0\Kolokvijum1.csproj.CoreCompileInputs.cache
+D:\Skola\Fakultet\VIII_semestar\PSUSU\Vežbe\Kolokvijum1\Kolokvijum1\obj\Debug\net10.0\Kolokvijum1.sourcelink.json
+D:\Skola\Fakultet\VIII_semestar\PSUSU\Vežbe\Kolokvijum1\Kolokvijum1\bin\Debug\net10.0\Kolokvijum1.exe
+D:\Skola\Fakultet\VIII_semestar\PSUSU\Vežbe\Kolokvijum1\Kolokvijum1\bin\Debug\net10.0\Kolokvijum1.dll.config
+D:\Skola\Fakultet\VIII_semestar\PSUSU\Vežbe\Kolokvijum1\Kolokvijum1\bin\Debug\net10.0\Kolokvijum1.deps.json
+D:\Skola\Fakultet\VIII_semestar\PSUSU\Vežbe\Kolokvijum1\Kolokvijum1\bin\Debug\net10.0\Kolokvijum1.runtimeconfig.json
+D:\Skola\Fakultet\VIII_semestar\PSUSU\Vežbe\Kolokvijum1\Kolokvijum1\bin\Debug\net10.0\Kolokvijum1.dll
+D:\Skola\Fakultet\VIII_semestar\PSUSU\Vežbe\Kolokvijum1\Kolokvijum1\bin\Debug\net10.0\Kolokvijum1.pdb
+D:\Skola\Fakultet\VIII_semestar\PSUSU\Vežbe\Kolokvijum1\Kolokvijum1\obj\Debug\net10.0\Kolokvijum1.dll
+D:\Skola\Fakultet\VIII_semestar\PSUSU\Vežbe\Kolokvijum1\Kolokvijum1\obj\Debug\net10.0\refint\Kolokvijum1.dll
+D:\Skola\Fakultet\VIII_semestar\PSUSU\Vežbe\Kolokvijum1\Kolokvijum1\obj\Debug\net10.0\Kolokvijum1.pdb
+D:\Skola\Fakultet\VIII_semestar\PSUSU\Vežbe\Kolokvijum1\Kolokvijum1\obj\Debug\net10.0\Kolokvijum1.genruntimeconfig.cache
+D:\Skola\Fakultet\VIII_semestar\PSUSU\Vežbe\Kolokvijum1\Kolokvijum1\obj\Debug\net10.0\ref\Kolokvijum1.dll

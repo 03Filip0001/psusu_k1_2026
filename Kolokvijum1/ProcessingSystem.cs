@@ -1,11 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using System.IO;
-using System.Runtime.InteropServices;
+using System.Xml.Linq;
 
 namespace Kolokvijum1
 {
@@ -32,6 +33,8 @@ namespace Kolokvijum1
         private object _lock = new object();
         private volatile bool _isRunning = true;
         private Thread[] _workers;
+
+        private int _reportIndex = 0;
 
         public event EventHandler<JobEventArgs> JobCompleted;
         public event EventHandler<JobEventArgs> JobFailed;
@@ -65,11 +68,11 @@ namespace Kolokvijum1
             {
                 if (_processedIds.Contains(job.Id))
                     throw new InvalidOperationException("Job već postoji.");
-                _processedIds.Add(job.Id);
 
                 if (_jobQueue.Count >= _maxQueueSize)
                     throw new InvalidOperationException("Queue je pun, job odbijen.");
-
+                
+                _processedIds.Add(job.Id);
                 _jobQueue.Add(job);
                 // Sortiraj po prioritetu (veći = napred)
                 _jobQueue = _jobQueue.OrderBy(j => j.Priority).ToList();
@@ -227,15 +230,19 @@ namespace Kolokvijum1
 
         private void LogEvent(Guid jobId, string status, int result)
         {
-            try
+            string entry = $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] [{status}] {jobId}, {result}";
+
+            Task.Run(() => 
             {
-                string entry = $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] [{status}] {jobId}, {result}";
-                lock (_lock)
+                try
                 {
-                    File.AppendAllText("JobEvents.log", entry + Environment.NewLine);
+                    lock (_lock)
+                    {
+                        File.AppendAllText("JobEvents.log", entry + Environment.NewLine);
+                    }
                 }
-            }
-            catch { }
+                catch { }
+            });
         }
 
         public IEnumerable<Job> GetTopJobs(int n)
@@ -254,26 +261,60 @@ namespace Kolokvijum1
             }
         }
 
+        //public void GenerateReport()
+        //{
+        //    lock (_lock)
+        //    {
+        //        if (_results.Count == 0)
+        //            return;
+
+        //        int successful = _results.Values.Count(r => r > 0);
+        //        int failed = _results.Values.Count(r => r < 0);
+
+        //        string report = $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] "
+        //            + $"Obrađeno: {_results.Count}, Uspešno: {successful}, Neuspešno: {failed}";
+
+        //        try
+        //        {
+        //            File.AppendAllText("Report.log", report + Environment.NewLine);
+        //            Console.WriteLine($"Izvještaj: {report}");
+        //        }
+        //        catch { }
+        //    }
+        //}
+
         public void GenerateReport()
         {
+            Dictionary<Guid, int> snapshot;
             lock (_lock)
             {
-                if (_results.Count == 0)
-                    return;
-
-                int successful = _results.Values.Count(r => r > 0);
-                int failed = _results.Values.Count(r => r < 0);
-
-                string report = $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] "
-                    + $"Obrađeno: {_results.Count}, Uspešno: {successful}, Neuspešno: {failed}";
-
-                try
-                {
-                    File.AppendAllText("Report.log", report + Environment.NewLine);
-                    Console.WriteLine($"Izvještaj: {report}");
-                }
-                catch { }
+                if (_results.Count == 0) return;
+                snapshot = new Dictionary<Guid, int>(_results);
             }
+
+            // LINQ van locka
+            int successful = snapshot.Values.Count(r => r >= 0);
+            int failed = snapshot.Values.Count(r => r < 0);
+
+            var xml = new XElement("Report",
+                new XAttribute("DateTime", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")),
+                new XElement("Total", snapshot.Count),
+                new XElement("Successful", successful),
+                new XElement("Failed", failed)
+            );
+
+            int index;
+            lock (_lock) { index = _reportIndex++ % 10; }
+
+            string filename = $"Report_{index}.xml";
+
+            Task.Run(() => 
+            {
+                try { xml.Save(filename); }
+                catch { }
+            });
+
+            Console.WriteLine($"Izvještaj generisan: {filename}");
         }
 
         public void Shutdown()

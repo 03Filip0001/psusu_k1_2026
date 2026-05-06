@@ -11,8 +11,11 @@ namespace Kolokvijum1
 {
     internal class Program
     {
+
         static void Main(string[] args)
         {
+            List<Thread> submitterThreads = new List<Thread>();
+
             try
             {
                 // Učitaj konfiguraciju iz XML-a
@@ -74,8 +77,12 @@ namespace Kolokvijum1
                     })
                     { IsBackground = true };
 
+                    submitterThreads.Add(t); 
                     t.Start();
                 }
+
+                foreach (var t in submitterThreads)
+                    t.Join();
 
                 Console.WriteLine($"\nUkupno job: {handles.Count}\n");
 
