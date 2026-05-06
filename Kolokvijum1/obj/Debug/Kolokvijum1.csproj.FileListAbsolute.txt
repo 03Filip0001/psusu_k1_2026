@@ -1,0 +1,7 @@
+D:\Skola\Fakultet\VIII_semestar\PSUSU\Vežbe\Kolokvijum1\Kolokvijum1\bin\Debug\Kolokvijum1.exe.config
+D:\Skola\Fakultet\VIII_semestar\PSUSU\Vežbe\Kolokvijum1\Kolokvijum1\bin\Debug\Kolokvijum1.exe
+D:\Skola\Fakultet\VIII_semestar\PSUSU\Vežbe\Kolokvijum1\Kolokvijum1\bin\Debug\Kolokvijum1.pdb
+D:\Skola\Fakultet\VIII_semestar\PSUSU\Vežbe\Kolokvijum1\Kolokvijum1\obj\Debug\Kolokvijum1.csproj.AssemblyReference.cache
+D:\Skola\Fakultet\VIII_semestar\PSUSU\Vežbe\Kolokvijum1\Kolokvijum1\obj\Debug\Kolokvijum1.csproj.CoreCompileInputs.cache
+D:\Skola\Fakultet\VIII_semestar\PSUSU\Vežbe\Kolokvijum1\Kolokvijum1\obj\Debug\Kolokvijum1.exe
+D:\Skola\Fakultet\VIII_semestar\PSUSU\Vežbe\Kolokvijum1\Kolokvijum1\obj\Debug\Kolokvijum1.pdb
